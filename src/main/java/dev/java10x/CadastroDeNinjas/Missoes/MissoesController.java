@@ -1,5 +1,6 @@
 package dev.java10x.CadastroDeNinjas.Missoes;
 
+import dev.java10x.CadastroDeNinjas.Ninjas.NinjaModel;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,9 +28,9 @@ public class MissoesController {
     }
 
     // PUT -- Mandar uma requisição para alterar as missoes
-    @PutMapping("/alterar")
-    public String alterarMissao(){
-        return "Missao alterada com sucesso";
+    @PutMapping("/alterar/{id}")
+    public MissoesModel alterarMissao(@RequestBody MissoesModel missaoAtualizada, @PathVariable Long id){
+        return missoesService.atualizarMissaoPorId(missaoAtualizada, id);
     }
 
     // DELETE -- Mandar uma requisição para deletar as missoes

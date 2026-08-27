@@ -1,5 +1,6 @@
 package dev.java10x.CadastroDeNinjas.Missoes;
 
+import dev.java10x.CadastroDeNinjas.Ninjas.NinjaModel;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -28,5 +29,14 @@ public class MissoesService {
     // Deletar missao
     public void deletarMissaoPorId(Long id){
         missoesRepository.deleteById(id);
+    }
+
+    //Atualizar missao
+    public MissoesModel atualizarMissaoPorId(MissoesModel missaoAtualizada, Long id){
+        if(missoesRepository.existsById(id)){
+            missaoAtualizada.setId(id);
+            return missoesRepository.save(missaoAtualizada);
+        }
+        return null;
     }
 }

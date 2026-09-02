@@ -23,7 +23,7 @@ public class NinjaController {
     // CRUDE NA PRÁTICA:
     // Adicionar Ninja (CREATE)
     @PostMapping("/criar")
-    public NinjaModel criarNinja(@RequestBody NinjaModel ninja){ // anotation para especificar que o arquivo json vai ser inserido no corpo da nosssa requisição para fazer a serialiação inversa
+    public NinjaDTO criarNinja(@RequestBody NinjaDTO ninja){ // anotation para especificar que o arquivo json vai ser inserido no corpo da nosssa requisição para fazer a serialiação inversa
         return ninjaService.criarNinja(ninja);
     }
 
